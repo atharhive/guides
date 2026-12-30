@@ -1,0 +1,9 @@
+name = "athar-guides-analytics"
+main = "worker.js"
+compatibility_date = "2026-12-30"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "guides-analytics"
+database_id = "352837f1-31fe-425e-b7bb-85d41562188d"
