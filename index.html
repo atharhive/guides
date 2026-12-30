@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI papers for software engineers, the complete guide · Athar</title>
+<meta name="description" content="Ten foundational AI papers, in the order a software engineer should read them. No machine learning background required.">
+<meta name="theme-color" content="#f7f7f7">
+<meta property="og:title" content="AI papers for software engineers, the complete guide">
+<meta property="og:description" content="Ten foundational papers, in reading order. Start at paper 01.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://atharhive.github.io/guides/">
+<meta property="og:image" content="https://atharhive.github.io/guides/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+:root{--e:cubic-bezier(.32,.72,0,1);--t:Geist,Inter,system-ui,sans-serif;--b:Inter,Geist,system-ui,sans-serif;--g:#a1a1a1;--l:rgba(255,255,255,.1)}
+body{font-family:var(--b);-webkit-font-smoothing:antialiased;background:#000;color:#fafafa}
+.p{max-width:640px;margin:0 auto;padding:20px 20px 80px}
+.k{margin-top:44px;font:400 13px/1 "Geist Mono",monospace;color:var(--g)}
+h1{margin-top:14px;font:600 clamp(34px,9.5vw,50px)/1.04 var(--t);letter-spacing:-.04em}
+.sub{margin-top:16px;font:400 17px/1.55 var(--b);color:#c9c9c9}
+.toc{margin-top:34px;border:1px solid var(--l);border-radius:18px;padding:18px 20px;background:#0b0b0b}
+.toc b{font:500 13px/1 "Geist Mono",monospace;color:var(--g)}
+.toc p{margin-top:10px;font:400 15px/1.6 var(--b);color:#d4d4d4}
+.toc ol{margin-top:12px;padding-left:20px;font:400 15px/1.9 var(--b);color:#d4d4d4}
+.st{margin-top:54px}
+.n{font:500 13px/1 "Geist Mono",monospace;color:var(--g)}
+.st h2{margin-top:10px;font:600 27px/1.12 var(--t);letter-spacing:-.03em}
+.st p{margin-top:12px;font:400 16.5px/1.65 var(--b);color:#d4d4d4}
+.st p strong{color:#fff;font-weight:600}
+.do{margin-top:16px;border:1px solid var(--l);border-radius:16px;padding:16px 18px;background:#0b0b0b}
+.do b{display:block;font:500 12px/1 "Geist Mono",monospace;color:var(--g);margin-bottom:10px}
+.do ul{list-style:none}
+.do li{position:relative;padding-left:20px;font:400 15.5px/1.6 var(--b);color:#e5e5e5}
+.do li+li{margin-top:7px}
+.do li:before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:#fff}
+.reco{margin-top:54px;border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:22px;background:linear-gradient(160deg,#151515,#070707)}
+.reco .n{color:#cfcfcf}
+.reco h3{margin-top:10px;font:600 23px/1.15 var(--t);letter-spacing:-.03em}
+.reco p{margin-top:10px;font:400 15.5px/1.6 var(--b);color:#c9c9c9}
+.cta{margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;color:#0a0a0a;font:600 16px/1.5 var(--t);letter-spacing:-.01em;padding:7px 7px 7px 20px;height:54px;border-radius:999px;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 10px 28px -14px rgba(0,0,0,.7);transition:transform .25s var(--e)}
+.cta:active{transform:scale(.97)}
+.cta span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cta em{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#0a0a0a;color:#fff}
+.cta svg{width:16px;height:16px}
+.cta.g{background:transparent;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+.cta.g em{background:#fff;color:#0a0a0a}
+.fin{margin-top:60px;text-align:center;font:400 13px/1.6 var(--b);color:#6b6b6b}
+.fin a{color:#8a8a8a}
+.sous{display:block;margin-top:10px;text-align:center;font:400 13px/1.5 var(--b);color:#8a8a8a}
+.colle{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to top,#000 62%,rgba(0,0,0,0));transform:translateY(120%);transition:transform .45s var(--e)}
+.colle.on{transform:none}
+.colle .cta{margin:0 auto;max-width:600px}
+
+.ch{margin-top:64px;padding-top:28px;border-top:1px solid var(--l)}
+.tb{margin-top:16px;width:100%;border-collapse:collapse;font:400 15px/1.4 var(--b)}
+.tb td{padding:10px 4px;border-bottom:1px solid rgba(128,128,128,.25);color:inherit}
+.tb td:last-child{text-align:right;font:600 15px/1.4 "Geist Mono",monospace;color:inherit;white-space:normal;max-width:48%}
+.tb tr.neg td:last-child{color:#e5484d}
+.toc a{text-decoration:underline;text-underline-offset:3px}
+</style>
+<style id="guide">
+body.tiv-guide {
+  --tiv-bg: #f7f7f7;
+  --tiv-ink: #1d1d1f;
+  --tiv-secondary: #555558;
+  --tiv-line: rgba(21, 21, 24, .12);
+  --tiv-font: Geist, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --tiv-button: -apple-system, BlinkMacSystemFont, "SF Pro Text", Geist, system-ui, sans-serif;
+  --t: var(--tiv-font);
+  --b: var(--tiv-font);
+  --g: var(--tiv-secondary);
+  --l: var(--tiv-line);
+  min-height: 100vh;
+  background: var(--tiv-bg);
+  color: var(--tiv-ink);
+  font-family: var(--tiv-font);
+}
+.tiv-guide .p {
+  max-width: 760px;
+  padding: clamp(32px, 7vw, 72px) clamp(18px, 5vw, 40px) 96px;
+}
+.tiv-guide .k { margin: 0 0 12px; font-size: 12px; line-height: 1.4; }
+.tiv-guide h1 {
+  margin: 0;
+  max-width: 19ch;
+  font-size: clamp(32px, 6vw, 51px);
+  line-height: 1.07;
+  letter-spacing: -.033em;
+}
+.tiv-guide .sub { margin-top: 16px; max-width: 56ch; color: var(--tiv-secondary); }
+.tiv-guide .toc,
+.tiv-guide .do,
+.tiv-guide .reco {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+}
+.tiv-guide .toc,
+.tiv-guide .st {
+  margin-top: 42px;
+  padding-top: 25px;
+  border-top: 1px solid var(--tiv-line);
+}
+.tiv-guide .st .n { margin-top: 0; color: var(--tiv-secondary); }
+.tiv-guide .st h2 { font-size: clamp(23px, 4vw, 29px); }
+.tiv-guide .st p,
+.tiv-guide .toc p,
+.tiv-guide .toc ol,
+.tiv-guide .do li,
+.tiv-guide .reco p,
+.tiv-guide .reco .n,
+.tiv-guide .sous { color: var(--tiv-secondary); }
+.tiv-guide .st strong { color: var(--tiv-ink); }
+.tiv-guide .st p.meta {
+  margin-top: 10px;
+  font: 400 12.5px/1.55 "Geist Mono", monospace;
+  letter-spacing: -.01em;
+  color: var(--tiv-secondary);
+}
+.tiv-guide .st p.meta a { text-decoration: underline; text-underline-offset: 2px; }
+.tiv-guide .do { margin-top: 22px; }
+.tiv-guide .do li::before { background: currentColor; }
+.tiv-guide .reco { margin-top: 28px; padding-left: 16px; border-left: 1px solid var(--tiv-line); }
+.tiv-guide .reco:last-of-type {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: 44px;
+  padding: clamp(20px, 4vw, 34px);
+  border: 1px solid rgba(255,255,255,.92);
+  border-radius: 18px;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.24) 0 1px,rgba(0,0,0,.014) 1px 2px,transparent 2px 3px),
+    radial-gradient(110% 90% at 0 0,#fff,rgba(255,255,255,0) 55%),
+    linear-gradient(135deg,#fbfbfb,#e9e9e9 50%,#f6f6f6);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.75), 0 18px 36px -16px rgba(55,55,55,.26);
+}
+.tiv-guide .reco:last-of-type::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(circle at 92% 8%, rgba(21,21,24,.07) 0 1px, transparent 1.6px) 0 0 / 14px 14px,
+    radial-gradient(120% 80% at 100% 0, rgba(21,21,24,.08), transparent 60%);
+  opacity: .9;
+  pointer-events: none;
+}
+.tiv-guide .reco:last-of-type h3,
+.tiv-guide .reco:last-of-type p { max-width: 37ch; }
+.tiv-guide .cta {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 38px;
+  height: auto;
+  margin: 14px 0 0;
+  padding: 10px 16px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: #151518;
+  color: #fafafa;
+  box-shadow: none;
+  font: 600 14px/1.18 var(--tiv-button);
+  letter-spacing: -.01em;
+  text-align: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.tiv-guide .ctarow {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tiv-guide .ctarow .cta { margin: 0; }
+.tiv-guide .cta span { white-space: normal; overflow-wrap: anywhere; }
+.tiv-guide .cta em { display: none; }
+.tiv-guide .cta.g {
+  border-color: var(--tiv-line);
+  background: rgba(255,255,255,.7);
+  color: var(--tiv-ink);
+}
+.tiv-guide .cta:focus-visible { outline: 2px solid #151518; outline-offset: 3px; }
+.tiv-guide .fin { margin-top: 34px; color: var(--tiv-secondary); }
+.tiv-guide .sous { text-align: start; }
+.tiv-guide .colle {
+  background: rgba(247,247,247,.86);
+  backdrop-filter: saturate(170%) blur(16px);
+  border-top: 1px solid var(--tiv-line);
+  text-align: center;
+}
+.tiv-guide .colle .cta { margin: 0; }
+.tiv-guide .ch .tb { margin-top: 18px; }
+.tiv-guide .tb td:last-child { font-family: "Geist Mono", monospace; }
+@media (max-width: 420px) {
+  .tiv-guide .reco:last-of-type::before { opacity: .6; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tiv-guide .cta, .tiv-guide .colle { transition: none; }
+  .tiv-guide .cta:active { transform: none; }
+  html { scroll-behavior: auto; }
+}
+html { scroll-behavior: smooth; }
+.st { scroll-margin-top: 24px; }
+</style>
+</head>
+<body class="tiv-guide">
+<main class="p">
+<p class="k">Complete free guide · 10 papers</p>
+<h1>The AI papers a software engineer should read first</h1>
+<p class="sub">Ten foundational papers, in the order they should be read. No ML background required. Each one sets up the next.</p>
+
+<div class="toc"><b>INSIDE</b><ol>
+<li><a href="#p1">Outrageously Large Neural Networks</a></li>
+<li><a href="#p2">Tokenization, or how text becomes tokens</a></li>
+<li><a href="#p3">Distilling the Knowledge in a Neural Network</a></li>
+<li><a href="#p4">Chain-of-Thought Prompting</a></li>
+<li><a href="#p5">An Image Is Worth 16x16 Words</a></li>
+<li><a href="#p6">CLIP</a></li>
+<li><a href="#p7">Billion-scale Similarity Search with GPUs</a></li>
+<li><a href="#p8">Attention Is All You Need</a></li>
+<li><a href="#p9">Training Language Models to Follow Instructions</a></li>
+<li><a href="#p10">BERT</a></li>
+</ol></div>
+
+<section class="st ch" id="p1">
+<p class="n">PAPER 01</p>
+<h2>Outrageously Large Neural Networks</h2>
+<p class="meta">Shazeer, Hinton, Dean et al. · 2017 · <a href="https://arxiv.org/abs/1701.06538">arXiv:1701.06538</a></p>
+<p>Start here because it reads like prose, not like math. In 2017 a billion-parameter model was enormous. This paper pushed past 137 billion by running each token through only a few expert networks instead of the whole model.</p>
+<table class="tb">
+<tr><td>Core idea</td><td>Sparse mixture of experts</td></tr>
+<tr><td>Largest model</td><td>137B parameters</td></tr>
+<tr><td>Capacity gain</td><td>&gt;1000x</td></tr>
+</table>
+<p>That trade is the whole idea behind the mixture-of-experts models running today. You'll meet the routing problem, load balancing, and why compute and capacity don't have to grow together. <strong>If a paper can make 2017 look small, it's a good place to begin.</strong></p>
+<div class="ctarow">
+<a class="cta" href="https://arxiv.org/abs/1701.06538"><span>Read the paper</span></a>
+<a class="cta g" href="https://arxiv.org/pdf/1701.06538"><span>PDF</span></a>
+</div>
+</section>
+
+<section class="st ch" id="p2">
+<p class="n">PAPER 02</p>
+<h2>Neural Machine Translation of Rare Words with Subword Units</h2>
+<p class="meta">Sennrich, Haddow, Birch · 2015 · <a href="https://arxiv.org/abs/1508.07909">arXiv:1508.07909</a></p>
+<p>This is the algorithm paper on the list. It answers a question you hit the first time you call an LLM API: how does text become tokens? Instead of a fixed vocabulary that breaks on rare words, the model learns to split words into smaller subword units with byte pair encoding.</p>
+<table class="tb">
+<tr><td>Core idea</td><td>Byte Pair Encoding</td></tr>
+<tr><td>WMT 15 English-German</td><td>+1.1 BLEU</td></tr>
+<tr><td>WMT 15 English-Russian</td><td>+1.3 BLEU</td></tr>
+</table>
+<p>It's deterministic and easy to trace by hand. <strong>Once you can tokenize and detokenize a sentence yourself, the rest of the stack stops looking like magic.</strong></p>
+<div class="ctarow">
+<a class="cta" href="https://arxiv.org/abs/1508.07909"><span>Read the paper</span></a>
+<a class="cta g" href="https://arxiv.org/pdf/1508.07909"><span>PDF</span></a>
+</div>
+</section>
+
+<section class="st ch" id="p3">
+<p class="n">PAPER 03</p>
+<h2>Distilling the Knowledge in a Neural Network</h2>
+<p class="meta">Hinton, Vinyals, Dean · 2015 · <a href="https://arxiv.org/abs/1503.02531">arXiv:1503.02531</a></p>
+<p>This is the paper behind the word "distillation" you hear everywhere now. The setup is simple: train a large ensemble, then teach one smaller model to imitate the ensemble's soft predictions, not just its hard labels. A single model ends up with most of the accuracy and a fraction of the cost.</p>
+<table class="tb">
+<tr><td>Core idea</td><td>Knowledge distillation</td></tr>
+<tr><td>Teacher</td><td>An ensemble of models</td></tr>
+<tr><td>Student</td><td>One deployable network</td></tr>
+</table>
+<p>When a lab says a competitor distilled its model, this is the mechanism it means. <strong>You'll understand what was transferred, and what was lost.</strong></p>
+<div class="ctarow">
+<a class="cta" href="https://arxiv.org/abs/1503.02531"><span>Read the paper</span></a>
+<a class="cta g" href="https://arxiv.org/pdf/1503.02531"><span>PDF</span></a>
+</div>
+</section>
+
+<section class="st ch" id="p4">
+<p class="n">PAPER 04</p>
+<h2>Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</h2>
+<p class="meta">Wei, Wang, Schuurmans et al. · 2022 · <a href="https://arxiv.org/abs/2201.11903">arXiv:2201.11903</a></p>
+<p>No training, no architecture change: just ask the model to show its work. Give it a few examples where the intermediate reasoning steps are written out, and accuracy on math, commonsense and symbolic tasks jumps. This is where you learn how a model reasons, and where it stops.</p>
+<table class="tb">
+<tr><td>Model</td><td>540B parameters</td></tr>
+<tr><td>Exemplars</td><td>8</td></tr>
+<tr><td>Result</td><td>State of the art on GSM8K</td></tr>
+</table>
+<p>It is an easy read and a useful reality check. <strong>Knowing how a model reasons is also knowing how it fails.</strong></p>
+<div class="ctarow">
+<a class="cta" href="https://arxiv.org/abs/2201.11903"><span>Read the paper</span></a>
+<a class="cta g" href="https://arxiv.org/pdf/2201.11903"><span>PDF</span></a>
+</div>
+</section>
+
+<section class="st ch" id="p5">
+<p class="n">PAPER 05</p>
+<h2>An Image Is Worth 16x16 Words: Transformers for Image Recognition at Scale</h2>
+<p class="meta">Dosovitskiy, Beyer, Kolesnikov et al. · 2020 · <a href="https://arxiv.org/abs/2010.11929">arXiv:2010.11929</a></p>
+<p>The Transformer was built for words. This paper proves it doesn't care. Cut an image into 16x16 patches, flatten them into a sequence, and run the same architecture you use for text. That is the Vision Transformer.</p>
+<table class="tb">
+<tr><td>Input</td><td>16x16 pixel patches</td></tr>
+<tr><td>Architecture</td><td>Pure Transformer encoder</td></tr>
+<tr><td>Published</td><td>2020</td></tr>
+</table>
+<p>The clearest demonstration that attention is a general-purpose tool. <strong>After this one, "sequence" stops meaning "text".</strong></p>
+<div class="ctarow">
+<a class="cta" href="https://arxiv.org/abs/2010.11929"><span>Read the paper</span></a>
+<a class="cta g" href="https://arxiv.org/pdf/2010.11929"><span>PDF</span></a>
+</div>
+</section>
+
+<section class="st ch" id="p6">
+<p class="n">PAPER 06</p>
+<h2>Learning Transferable Visual Models From Natural Language Supervision</h2>
+<p class="meta">Radford, Kim, Hallacy et al. · 2021 · <a href="https://arxiv.org/abs/2103.00020">arXiv:2103.00020</a></p>
+<p>CLIP takes 400 million image-caption pairs from the internet and learns which image goes with which caption. That simple objective produces a model that can classify images it was never trained on, just from a text prompt. No task-specific labels, no retraining.</p>
+<table class="tb">
+<tr><td>Training data</td><td>400M image-text pairs</td></tr>
+<tr><td>Benchmarked on</td><td>30+ datasets</td></tr>
+<tr><td>ImageNet zero-shot</td><td>Matches ResNet-50</td></tr>
+</table>
+<p>This is the encoder behind image search, multimodal retrieval and a lot of agent tooling. <strong>The zero-shot classifier is just a prompt.</strong></p>
+<div class="ctarow">
+<a class="cta" href="https://arxiv.org/abs/2103.00020"><span>Read the paper</span></a>
+<a class="cta g" href="https://arxiv.org/pdf/2103.00020"><span>PDF</span></a>
+</div>
+</section>
+
+<div class="reco">
+<p class="n">THE HARDEST PAPER</p>
+<h3>Watch the video first</h3>
+<p>Billion-scale similarity search is dense: pseudo-code, almost no diagrams. Watch the walkthrough before you open the paper. Then read it slowly, with the video's picture of the algorithm in your head.</p>
+<a class="cta" href="https://www.youtube.com/watch?v=SKrHs03i08Q"><span>Watch the walkthrough</span></a>
+<span class="sous">Then read paper 07</span>
+</div>
+
+<section class="st ch" id="p7">
+<p class="n">PAPER 07</p>
+<h2>Billion-scale Similarity Search with GPUs</h2>
+<p class="meta">Johnson, Douze, Jégou · 2017 · <a href="https://arxiv.org/abs/1702.08734">arXiv:1702.08734</a></p>
+<p>The hardest paper on the list, and the one closest to a software engineer's day job. Facebook needed a recommendation engine that could search a billion vectors, so they rebuilt k-selection and product-quantization search around GPU memory hierarchies. The result is the work behind Faiss.</p>
+<table class="tb">
+<tr><td>k-selection</td><td>55% of theoretical peak</td></tr>
+<tr><td>Faster than prior GPU state of the art</td><td>8.5x</td></tr>
+<tr><td>1B vectors on 4 GPUs</td><td>&lt;12 hours</td></tr>
+</table>
+<p>It has almost no diagrams. Read it after the video, with the pseudo-code open beside you. <strong>This is the paper that makes vector databases stop being a black box.</strong></p>
+<div class="ctarow">
+<a class="cta" href="https://arxiv.org/abs/1702.08734"><span>Read the paper</span></a>
+<a class="cta g" href="https://www.youtube.com/watch?v=SKrHs03i08Q"><span>Watch the video</span></a>
+</div>
+</section>
+
+<section class="st ch" id="p8">
+<p class="n">PAPER 08</p>
+<h2>Attention Is All You Need</h2>
+<p class="meta">Vaswani, Shazeer, Parmar et al. · 2017 · <a href="https://arxiv.org/abs/1706.03762">arXiv:1706.03762</a></p>
+<p>The famous one, and the worst place to start. It drops recurrence and convolution and keeps only attention. Without knowing what a neural network and backpropagation are, you'll finish it and retain nothing.</p>
+<table class="tb">
+<tr><td>WMT 14 English-German</td><td>28.4 BLEU</td></tr>
+<tr><td>WMT 14 English-French</td><td>41.8 BLEU</td></tr>
+<tr><td>Training run</td><td>3.5 days on 8 GPUs</td></tr>
+</table>
+<p>Read it now, after the first seven papers have given you the vocabulary. <strong>It's a payoff, not an entry point.</strong></p>
+<div class="ctarow">
+<a class="cta" href="https://arxiv.org/abs/1706.03762"><span>Read the paper</span></a>
+<a class="cta g" href="https://arxiv.org/pdf/1706.03762"><span>PDF</span></a>
+</div>
+</section>
+
+<section class="st ch" id="p9">
+<p class="n">PAPER 09</p>
+<h2>Training Language Models to Follow Instructions with Human Feedback</h2>
+<p class="meta">Ouyang, Wu, Jiang et al. · 2022 · <a href="https://arxiv.org/abs/2203.02155">arXiv:2203.02155</a></p>
+<p>InstructGPT is where a raw next-token predictor becomes something that follows your intent. Supervised fine-tuning on demonstrations, then reinforcement learning from human feedback on ranked outputs. This is the paper that explains the pipeline behind ChatGPT, and behind every agent you'll build.</p>
+<table class="tb">
+<tr><td>InstructGPT</td><td>1.3B parameters</td></tr>
+<tr><td>Preferred over</td><td>175B GPT-3</td></tr>
+<tr><td>Fewer parameters</td><td>100x</td></tr>
+</table>
+<p>If you build agents, this is the model learning to call a tool, ask a question, or answer directly. <strong>It's alignment engineering you can actually use.</strong></p>
+<div class="ctarow">
+<a class="cta" href="https://arxiv.org/abs/2203.02155"><span>Read the paper</span></a>
+<a class="cta g" href="https://arxiv.org/pdf/2203.02155"><span>PDF</span></a>
+</div>
+</section>
+
+<section class="st ch" id="p10">
+<p class="n">PAPER 10</p>
+<h2>BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</h2>
+<p class="meta">Devlin, Chang, Lee, Toutanova · 2018 · <a href="https://arxiv.org/abs/1810.04805">arXiv:1810.04805</a></p>
+<p>BERT is the encoder-only Transformer, pretrained to fill in masked words while reading in both directions. It doesn't generate text. It understands it, which is exactly what you need for search, reranking and routing.</p>
+<table class="tb">
+<tr><td>GLUE score</td><td>80.5%</td></tr>
+<tr><td>SQuAD v1.1 test F1</td><td>93.2</td></tr>
+<tr><td>Tasks at state of the art</td><td>11</td></tr>
+</table>
+<p>The rerankers in RAG pipelines and the classifiers in model routers are BERT-shaped. <strong>This is where ten papers turn into a production system.</strong></p>
+<div class="ctarow">
+<a class="cta" href="https://arxiv.org/abs/1810.04805"><span>Read the paper</span></a>
+<a class="cta g" href="https://arxiv.org/pdf/1810.04805"><span>PDF</span></a>
+</div>
+</section>
+
+<section class="st ch">
+<p class="n">BEFORE YOU START</p>
+<h2>How to read these</h2>
+<div class="do"><b>THE RULES</b><ul>
+<li>Read them in order, and don't skip ahead to Attention Is All You Need</li>
+<li>Give the first pass a few hours, and expect days for a paper to sink in</li>
+<li>When a paper gets dense, watch a talk before the second pass</li>
+<li>Write down four things per paper: problem, idea, result, limitation</li>
+<li>Skip the equations you can't follow; they make sense on the second read</li>
+<li>Don't set hard deadlines. The aim is to start, and to continue</li>
+</ul></div>
+</section>
+
+<div class="reco">
+<p class="n">YOUR TURN</p>
+<h3>Start with paper 01</h3>
+<p>Outrageously Large Neural Networks is the friendliest paper here. Read it today and the other nine stop looking like a wall.</p>
+<a class="cta" href="https://arxiv.org/abs/1701.06538"><span>Read paper 01</span></a>
+<a class="cta g" href="assets/walkthrough-transcript.pdf"><span>Walkthrough transcript (PDF)</span></a>
+<span class="sous">The reading order, explained in five minutes</span>
+</div>
+
+<p class="fin">Athar · <a href="https://x.com/Atharhere">@Atharhere</a></p>
+</main>
+<div class="colle" id="colle"><a class="cta" href="#p1"><span>Start with paper 01</span></a></div>
+<script>
+(()=>{const c=document.getElementById('colle'),t=document.querySelector('.toc'),vu=new Map();
+const maj=()=>{let un=false;vu.forEach(b=>{if(b)un=true});c.classList.toggle('on',t.getBoundingClientRect().bottom<0&&!un)};
+const io=new IntersectionObserver(e=>{e.forEach(x=>vu.set(x.target,x.isIntersecting));maj()});
+document.querySelectorAll('main .cta').forEach(a=>io.observe(a));addEventListener('scroll',maj,{passive:true})})();
+</script>
+</body>
+</html>
