@@ -605,19 +605,5 @@ document.querySelectorAll('main .cta').forEach(a=>io.observe(a));addEventListene
   else if(state==='unlocked')openArticle(false,false);
 })();
 </script>
-<script>
-(()=>{
-  try{
-    const endpoint='https://athar-guides-analytics.atharjamalmakki.workers.dev/collect';
-    const payload=JSON.stringify({p:location.pathname||'/',r:document.referrer||''});
-    if(navigator.sendBeacon){
-      const blob=new Blob([payload],{type:'text/plain;charset=UTF-8'});
-      navigator.sendBeacon(endpoint,blob);
-    }else{
-      fetch(endpoint,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:payload}).catch(()=>{});
-    }
-  }catch(e){}
-})();
-</script>
 </body>
 </html>
