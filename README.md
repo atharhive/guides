@@ -4,12 +4,11 @@ Small, mobile-first reading guides, published as a static site.
 
 ## Live
 
-[AI papers for software engineers](https://atharhive.github.io/guides/) — ten foundational papers, in the order they should be read. No ML background required.
+[AI papers for software engineers](https://atharhive.github.io/guides/) — ten foundational papers, in the order they should be read. No ML background required. Unlocked from the post on X: paste the post link, then follow or skip.
 
 ## What is here
 
-- `index.html` — the guide: ten lessons, arXiv links, and a reading checklist
-- `assets/walkthrough-transcript.pdf` — the five-minute walkthrough that explains the reading order
+- `index.html` — the guide: ten lessons, arXiv links, a reading checklist, and the access gate
 - `assets/og.png` — share card for link previews
 - `favicon.svg` — site icon
 
