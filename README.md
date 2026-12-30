@@ -4,7 +4,7 @@ Small, mobile-first reading guides, published as a static site.
 
 ## Live
 
-[AI papers for software engineers](https://atharhive.github.io/guides/) — ten foundational papers, in the order they should be read. No ML background required. Unlocked from the post on X: paste the post link, then follow or skip.
+[AI papers every software engineer must read](https://atharhive.github.io/guides/) — ten foundational papers, in the order they should be read. No ML background required. Unlocked from the post on X: paste the post link, then follow or skip.
 
 ## What is here
 
