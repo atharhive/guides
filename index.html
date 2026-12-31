@@ -228,17 +228,10 @@ body.locked .p,body.locked .colle{display:none}
 .gate h2{margin-top:22px;font:600 clamp(28px,7.2vw,36px)/1.07 var(--t);letter-spacing:-.035em;color:#1d1d1f;text-wrap:balance}
 .gate h2:focus{outline:none}
 .gate p{margin-top:12px;font:400 15.5px/1.62 var(--t);color:#555558;max-width:40ch}
-.gate .gate-label{display:block;margin-top:20px;font:500 11px/1 "Geist Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:#555558}
-.gate input{display:block;width:100%;height:52px;margin-top:8px;padding:0 14px;border:1px solid rgba(21,21,24,.18);border-radius:12px;background:rgba(255,255,255,.78);color:#1d1d1f;font:400 16px/1.2 var(--t);letter-spacing:-.01em;outline:none;box-shadow:inset 0 1px 2px rgba(0,0,0,.03);transition:border-color .18s,box-shadow .18s}
-.gate input::placeholder{color:#8a8a8f;font-size:14px}
-.gate input:focus{border-color:#151518;box-shadow:0 0 0 3px rgba(21,21,24,.08)}
-.gate input[aria-invalid="true"]{border-color:#c4392f;box-shadow:0 0 0 3px rgba(196,57,47,.1)}
 .gate .gbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:12px;padding:12px 16px;border:1px solid transparent;border-radius:12px;background:#151518;color:#fafafa;font:600 15px/1.2 var(--t);letter-spacing:-.01em;text-align:center;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .22s var(--e),background .18s}
 .gate .gbtn:active{transform:scale(.985)}
 .gate .gbtn.g{border-color:rgba(21,21,24,.14);background:rgba(255,255,255,.72);color:#1d1d1f}
 .gate .gbtn:focus-visible{outline:2px solid #151518;outline-offset:3px}
-.gate .gate-msg{margin-top:10px;min-height:1.2em;font-size:13px;line-height:1.45;color:#555558}
-.gate .gate-msg.err{color:#b3261e}
 .gate-foot{font:400 12.5px/1.4 var(--t);color:#555558;text-align:center}
 .gate-foot a{text-decoration:underline;text-underline-offset:2px}
 @media (max-width:380px){
@@ -257,18 +250,8 @@ html.unlocked-early body.locked .p,html.unlocked-early body.locked .colle{displa
 <body class="tiv-guide locked">
 <div class="gate" id="gate">
 <div class="gate-card">
-<div class="gate-top"><span>Athar / Guides</span><span class="gate-step" id="gateStep">STEP 01 / 02</span></div>
-<div class="gate-pane" id="pane1">
-<h2>Unlock the guide</h2>
-<p>This one is for the people who saw the post. Copy the link to the post on X and paste it here to unlock it.</p>
-<form id="unlockForm" novalidate>
-<label class="gate-label" for="postUrl">LINK TO THE POST</label>
-<input id="postUrl" name="postUrl" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://x.com/atharcore/status/..." aria-describedby="gateMsg">
-<button class="gbtn" type="submit"><span>Unlock</span></button>
-</form>
-<p class="gate-msg" id="gateMsg" role="alert" aria-live="polite"></p>
-</div>
-<div class="gate-pane" id="pane2" hidden>
+<div class="gate-top"><span>Athar / Guides</span><span class="gate-step">OPTIONAL</span></div>
+<div class="gate-pane">
 <h2>I put real effort into this.</h2>
 <p>If the guide is useful, follow me on X. It tells me to keep making more. The guide opens either way.</p>
 <a class="gbtn" id="followBtn" href="https://x.com/atharcore" target="_blank" rel="noopener"><span>Follow @atharcore on X</span></a>
@@ -508,12 +491,6 @@ document.querySelectorAll('main .cta').forEach(a=>io.observe(a));addEventListene
 (()=>{
   const body=document.body;
   const gate=document.getElementById('gate');
-  const pane1=document.getElementById('pane1');
-  const pane2=document.getElementById('pane2');
-  const stepLabel=document.getElementById('gateStep');
-  const form=document.getElementById('unlockForm');
-  const input=document.getElementById('postUrl');
-  const msg=document.getElementById('gateMsg');
   const followBtn=document.getElementById('followBtn');
   const skipBtn=document.getElementById('skipBtn');
   const KEY='athar-guides-unlock-v1';
@@ -551,58 +528,10 @@ document.querySelectorAll('main .cta').forEach(a=>io.observe(a));addEventListene
     afterUnlock();
   };
 
-  const showStep2=(focusHeading)=>{
-    pane1.hidden=true;
-    pane2.hidden=false;
-    stepLabel.textContent='STEP 02 / 02';
-    if(focusHeading){
-      const heading=pane2.querySelector('h2');
-      heading.setAttribute('tabindex','-1');
-      heading.focus({preventScroll:true});
-    }
-  };
-
-  const normalize=raw=>{
-    let v=(raw||'').trim();
-    if(!v)return null;
-    if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(v))v='https://'+v;
-    let u;
-    try{u=new URL(v)}catch(e){return null;}
-    const host=u.hostname.toLowerCase();
-    if(!['x.com','www.x.com','mobile.x.com','m.x.com','twitter.com','www.twitter.com','mobile.twitter.com','m.twitter.com'].includes(host))return null;
-    const p=u.pathname.split('/').filter(Boolean);
-    const isPost=p.length>=3&&p[1].toLowerCase()==='status'&&/^\d+$/.test(p[2]);
-    const isMine=(p[0]||'').toLowerCase()==='atharcore'||(p[0]||'').toLowerCase()==='i';
-    if(!isPost||!isMine)return null;
-    return u.href;
-  };
-
-  const setError=text=>{
-    msg.textContent=text;
-    if(text){msg.classList.add('err');input.setAttribute('aria-invalid','true');}
-    else{msg.classList.remove('err');input.removeAttribute('aria-invalid');}
-  };
-
-  input.addEventListener('input',()=>setError(''));
-
-  form.addEventListener('submit',e=>{
-    e.preventDefault();
-    const value=normalize(input.value);
-    if(!value){
-      setError(input.value.trim()?'That is not a link to my post on X. It should look like x.com/atharcore/status/...':'Paste the link to the post first.');
-      input.focus();
-      return;
-    }
-    save('step2');
-    showStep2(true);
-  });
-
   followBtn.addEventListener('click',()=>openArticle(true,false));
   skipBtn.addEventListener('click',()=>openArticle(true,true));
 
-  const state=read();
-  if(state==='step2')showStep2(false);
-  else if(state==='unlocked')openArticle(false,false);
+  if(read()==='unlocked')openArticle(false,false);
 })();
 </script>
 </body>

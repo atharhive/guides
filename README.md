@@ -4,7 +4,7 @@ Small, mobile-first reading guides, published as a static site.
 
 ## Live
 
-[AI papers every software engineer must read](https://guides.atharlogs.com/) — ten foundational papers, in the order they should be read. No ML background required. Unlocked from the post on X: paste the post link, then follow or skip.
+[AI papers every software engineer must read](https://guides.atharlogs.com/) — ten foundational papers, in the order they should be read. No ML background required. Opens after a follow-or-skip prompt on X.
 
 ## What is here
 
